@@ -1,0 +1,24 @@
+{
+  "name": "apex-ai",
+  "version": "1.0.0",
+  "description": "F1 Race Strategy Pitwall powered by IBM Granite and Docling",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  },
+  "keywords": [
+    "f1",
+    "ai",
+    "strategy",
+    "ibm-skillsbuild",
+    "granite",
+    "docling"
+  ],
+  "author": "Ayanlogix",
+  "license": "MIT"
+}

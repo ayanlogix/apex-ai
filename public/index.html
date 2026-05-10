@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex.AI – Interactive F1 Pitwall & IBM Granite Strategy Center</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navigation Header -->
+    <header>
+        <div class="logo-container">
+            <!-- Styling stylized racing "A" Apex vector logo -->
+            <svg class="logo-svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 26 L16 4 L26 26 L21 26 L16 14 L11 26 Z" fill="url(#logo-gradient)" filter="drop-shadow(0 0 6px rgba(56, 189, 248, 0.4))" />
+                <path d="M11 20 L21 20" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                <defs>
+                    <linearGradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8" />
+                        <stop offset="100%" stop-color="#8b5cf6" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div class="logo-text">
+                <span class="logo-title">Apex.AI</span>
+                <span class="logo-subtitle">F1 Tactical Pitwall</span>
+            </div>
+        </div>
+        <div class="header-badges">
+            <span class="badge badge-ibm">
+                <i class="fa-solid fa-microchip"></i> IBM SkillsBuild AI Challenge
+            </span>
+            <span class="badge badge-active">
+                <span class="pulse-dot"></span> Live Telemetry Connected
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Pit Wall Grid Dashboard -->
+    <main class="dashboard-grid">
+
+        <!-- LEFT PANEL: F1 LIVE TELEMETRY SIMULATOR -->
+        <section class="grid-card telemetry-card">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-gauge-high"></i> Live Telemetry Inputs</h2>
+                <span class="tech-tag">Simulated telemetry feeds</span>
+            </div>
+            
+            <div class="slider-group">
+                <div class="slider-label">
+                    <span><i class="fa-solid fa-dharmachakra"></i> Tire Wear Level</span>
+                    <span id="tire-wear-val" class="value-display text-cyan">45%</span>
+                </div>
+                <input type="range" id="tire-wear-slider" min="0" max="100" value="45" class="slider-control">
+                <div class="wear-indicator-bar" id="wear-bar"></div>
+            </div>
+
+            <div class="slider-group">
+                <div class="slider-label">
+                    <span><i class="fa-solid fa-temperature-half"></i> Track Temperature</span>
+                    <span id="track-temp-val" class="value-display text-orange">32°C</span>
+                </div>
+                <input type="range" id="track-temp-slider" min="10" max="65" value="32" class="slider-control">
+            </div>
+
+            <div class="slider-group">
+                <div class="slider-label">
+                    <span><i class="fa-solid fa-gas-pump"></i> Fuel Weight</span>
+                    <span id="fuel-load-val" class="value-display text-purple">75 kg</span>
+                </div>
+                <input type="range" id="fuel-load-slider" min="5" max="110" value="75" class="slider-control">
+            </div>
+
+            <div class="select-row">
+                <div class="select-group">
+                    <label><i class="fa-solid fa-cloud-showers-water"></i> Weather</label>
+                    <div class="custom-dropdown" id="weather-dropdown">
+                        <div class="dropdown-trigger" id="weather-trigger">
+                            <span>Dry (Slicks)</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="dropdown-options-list hidden" id="weather-options">
+                            <div class="dropdown-option-item selected" data-value="dry">
+                                <i class="fa-solid fa-sun option-icon text-cyan"></i>
+                                <div class="option-details">
+                                    <span class="option-title">Dry (Slicks)</span>
+                                </div>
+                            </div>
+                            <div class="dropdown-option-item" data-value="drizzle">
+                                <i class="fa-solid fa-cloud-rain option-icon text-dim"></i>
+                                <div class="option-details">
+                                    <span class="option-title">Drizzle (Intermediates)</span>
+                                </div>
+                            </div>
+                            <div class="dropdown-option-item" data-value="wet">
+                                <i class="fa-solid fa-cloud-showers-heavy option-icon text-purple"></i>
+                                <div class="option-details">
+                                    <span class="option-title">Heavy Rain (Wets)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Hidden native select for JS backwards compatibility -->
+                    <select id="weather-select" class="hidden">
+                        <option value="dry" selected>Dry (Slicks)</option>
+                        <option value="drizzle">Drizzle (Intermediates)</option>
+                        <option value="wet">Heavy Rain (Wets)</option>
+                    </select>
+                </div>
+                
+                <div class="select-group">
+                    <label><i class="fa-solid fa-triangle-exclamation"></i> Track Neutralization</label>
+                    <div class="custom-dropdown" id="neutralization-dropdown">
+                        <div class="dropdown-trigger" id="neutralization-trigger">
+                            <span>Green Flag</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="dropdown-options-list hidden" id="neutralization-options">
+                            <div class="dropdown-option-item selected" data-value="none">
+                                <i class="fa-solid fa-flag option-icon text-green"></i>
+                                <div class="option-details">
+                                    <span class="option-title">Green Flag</span>
+                                </div>
+                            </div>
+                            <div class="dropdown-option-item" data-value="sc">
+                                <i class="fa-solid fa-car option-icon text-yellow"></i>
+                                <div class="option-details">
+                                    <span class="option-title">Safety Car (SC)</span>
+                                </div>
+                            </div>
+                            <div class="dropdown-option-item" data-value="vsc">
+                                <i class="fa-solid fa-shield-halved option-icon text-orange"></i>
+                                <div class="option-details">
+                                    <span class="option-title">Virtual Safety Car (VSC)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Hidden native select for JS backwards compatibility -->
+                    <select id="safety-car-select" class="hidden">
+                        <option value="none" selected>Green Flag</option>
+                        <option value="sc">Safety Car (SC)</option>
+                        <option value="vsc">Virtual Safety Car (VSC)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Dynamic Telemetry Wave Oscilloscope -->
+            <div class="telemetry-oscilloscope-container">
+                <div class="oscilloscope-header">
+                    <span><i class="fa-solid fa-wave-square text-cyan"></i> Real-time Telemetry Oscilloscope</span>
+                    <span class="osc-frequency" id="osc-hz">Tire Load: 45 Hz</span>
+                </div>
+                <canvas id="telemetry-chart" class="telemetry-chart-canvas"></canvas>
+            </div>
+
+            <!-- Visual F1 Circuit Positioning Component -->
+            <div class="track-visual-container">
+                <div class="track-header">
+                    <span><i class="fa-solid fa-map-location-dot"></i> Silverstone GPS Tracker</span>
+                    <span class="lap-counter">Lap 18/52</span>
+                </div>
+                <div class="circuit-map-wrapper">
+                    <!-- SVG Circuit Outline for Silverstone -->
+                    <svg viewBox="0 0 500 350" class="silverstone-svg">
+                        <path id="track-path" d="M 120,300 C 60,320 20,280 40,240 C 60,200 100,180 140,160 C 180,140 220,180 260,180 C 300,180 340,100 380,80 C 420,60 480,100 460,150 C 440,200 360,240 320,240 C 280,240 240,280 200,300 C 160,320 180,280 120,300" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="8" stroke-linecap="round"/>
+                        <path id="track-progress" d="M 120,300 C 60,320 20,280 40,240 C 60,200 100,180 140,160 C 180,140 220,180 260,180 C 300,180 340,100 380,80 C 420,60 480,100 460,150 C 440,200 360,240 320,240 C 280,240 240,280 200,300 C 160,320 180,280 120,300" fill="none" stroke="url(#track-grad)" stroke-width="8" stroke-dasharray="1200" stroke-dashoffset="1200" stroke-linecap="round"/>
+                        
+                        <defs>
+                            <linearGradient id="track-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38BDF8" />
+                                <stop offset="100%" stop-color="#8B5CF6" />
+                            </linearGradient>
+                        </defs>
+                        <circle id="car-dot" r="7" fill="#fff" filter="drop-shadow(0 0 8px #38BDF8)"/>
+                    </svg>
+                    <div class="sector-indicator" id="sector-display">Sector 1: Cops Turn</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CENTER PANEL: IBM DOCLING REGULATION RAG PIPELINE -->
+        <section class="grid-card docling-card">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-file-pdf"></i> IBM Docling Regulations Ingestor</h2>
+                <span class="tech-tag tech-purple">RAG Context Engine</span>
+            </div>
+            
+            <p class="section-desc">Docling converts dense FIA PDFs into perfectly structured Markdown layouts. Select a document below to inject parsed contextual rules into IBM Granite's prompt context.</p>
+
+            <div class="document-selector-container">
+                <span class="control-label">Active Parsed Document Context:</span>
+                <div class="custom-dropdown" id="doc-dropdown">
+                    <div class="dropdown-trigger" id="dropdown-trigger">
+                        <span id="dropdown-selected-text">2026 FIA F1 Sporting Regulations (Article 30 & 55)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-options-list hidden" id="dropdown-options">
+                        <div class="dropdown-option-item selected" data-value="sporting_regulations">
+                            <i class="fa-solid fa-scroll option-icon text-purple"></i>
+                            <div class="option-details">
+                                <span class="option-title">2026 FIA F1 Sporting Regulations</span>
+                                <span class="option-desc">Article 30 (Tyres) & Article 55 (Safety Car Procedures)</span>
+                            </div>
+                        </div>
+                        <div class="dropdown-option-item" data-value="circuit_guidelines">
+                            <i class="fa-solid fa-map-location-dot option-icon text-cyan"></i>
+                            <div class="option-details">
+                                <span class="option-title">Silverstone Circuit Guidelines</span>
+                                <span class="option-desc">Sector corner speeds, optimal tyre temp & G-force values</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hidden selector field for smooth JS integration back-compatibility -->
+                <input type="hidden" id="doc-select" value="sporting_regulations">
+            </div>
+
+            <!-- Ingestor visual representation area -->
+            <div class="docling-viewer">
+                <div class="viewer-header">
+                    <span><i class="fa-solid fa-terminal"></i> Parsed Docling Markdown Tree</span>
+                    <span class="file-size" id="doc-file-size">45 KB</span>
+                </div>
+
+                <!-- SEMANTIC UPLOADER IDENTIFIER ANALYZER PANEL -->
+                <div class="docling-insights" id="docling-insights">
+                    <!-- Loaded dynamically via Analyzer Rules in JS -->
+                </div>
+
+                <div class="markdown-preview" id="markdown-preview-content">
+                    <!-- Loaded dynamically via js -->
+                </div>
+            </div>
+
+            <!-- Clickable PDF Upload area with File input -->
+            <div class="upload-dropzone" id="dropzone">
+                <input type="file" id="file-input" accept=".txt,.md,.json,.pdf,.csv" style="display: none;">
+                <div class="drop-content">
+                    <i class="fa-solid fa-file-arrow-up animate-float"></i>
+                    <p>Drag & Drop or <span class="upload-link-text">Click to Ingest</span> rules PDF</p>
+                    <span>Simulates raw text parsing and structuring</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: INTERACTIVE IBM GRANITE 3.0 STRATEGIST -->
+        <section class="grid-card granite-card">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-brain"></i> IBM Granite 3.0 Pit wall AI</h2>
+                <span class="tech-tag tech-cyan">Lead Strategy Assistant</span>
+            </div>
+
+            <!-- Secure API Configuration Dropdown Panel -->
+            <div class="api-key-accordion">
+                <div class="accordion-trigger" id="api-trigger">
+                    <span><i class="fa-solid fa-key"></i> Connection Key Configuration (Optional)</span>
+                    <i class="fa-solid fa-chevron-down" id="chevron"></i>
+                </div>
+                <div class="accordion-content hidden" id="api-content">
+                    <p>Enter your Hugging Face / watsonx token to query the real hosted <strong>ibm-granite/granite-3.0-8b-instruct</strong> model in real-time!</p>
+                    <div class="input-with-button">
+                        <input type="password" id="api-key-input" placeholder="Bearer hf_**************************" class="text-input">
+                        <button class="action-btn" id="save-key-btn">Save Key</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIVE SYSTEM DIAGNOSTIC MONITOR CARD -->
+            <div class="live-diagnostics-card">
+                <div class="diag-header">
+                    <span><i class="fa-solid fa-microchip text-cyan"></i> Live Pitwall Link Monitor</span>
+                    <button id="run-diagnostics-btn" class="diag-check-btn"><i class="fa-solid fa-rotate"></i> Diagnostic Self-Check</button>
+                </div>
+                <div class="diag-grid">
+                    <div class="diag-item">
+                        <span class="diag-lbl">Backend State</span>
+                        <span id="diag-backend-state" class="diag-val"><span class="pulse-indicator active"></span> Active (Port 4000)</span>
+                    </div>
+                    <div class="diag-item">
+                        <span class="diag-lbl">Granite Endpoint</span>
+                        <span id="diag-model-state" class="diag-val text-dim">Simulation Mode</span>
+                    </div>
+                    <div class="diag-item">
+                        <span class="diag-lbl">Docling Context</span>
+                        <span id="diag-context-state" class="diag-val text-purple">sporting_regulations</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Terminal Output Message Logs -->
+            <div class="terminal-chat-area" id="chat-scroller">
+                <!-- Chat log structures loaded dynamically via js -->
+            </div>
+
+            <!-- Strategy pre-set query hotkeys buttons -->
+            <div class="rapid-fire-hotkeys">
+                <button class="hotkey-btn" data-query="Evaluate our overall race strategy and stint projections."><i class="fa-solid fa-chart-line"></i> Strategy Update</button>
+                <button class="hotkey-btn" data-query="Explain if pitting under these neutralization conditions is legal and optimal according to the sporting regulations."><i class="fa-solid fa-shield"></i> SC Legality</button>
+                <button class="hotkey-btn" data-query="Analyze tyre wear thermal limits and warn me about exit traction loss."><i class="fa-solid fa-tire"></i> Tyre Degradation</button>
+                <button class="hotkey-btn" data-query="How does our current fuel load impact turn entry velocity and fuel consumption?"><i class="fa-solid fa-oil-can"></i> Fuel Analytics</button>
+            </div>
+
+            <!-- Message Form Input footer -->
+            <form id="chat-form" class="chat-input-bar">
+                <input type="text" id="user-input" class="message-input" placeholder="Type prompt to your AI Race Engineer..." required>
+                <button type="submit" class="send-btn" id="submit-btn">
+                    <span>COMM TRANSMIT</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Custom Footer for Project Credits -->
+    <footer>
+        <p>Apex.AI // Built for the <span class="text-glow">IBM SkillsBuild AI Challenge</span>.</p>
+        <p class="footer-links">Powered by <span class="logo-granite">IBM Granite 3.0</span> & <span class="logo-docling">IBM Docling</span> // Crafted by <a href="https://ayanlogix.dev" target="_blank" class="developer-credit-glow">Ayanlogix</a></p>
+    </footer>
+
+    <!-- Toast notification container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main JavaScript Logic file -->
+    <script src="app.js"></script>
+</body>
+</html>
