@@ -1,4 +1,4 @@
-# 🏎️ Apex.AI — Premium F1 Pitwall & IBM Granite Strategy Center
+# 🏎️ Apex.AI - Premium F1 Pitwall & IBM Granite Strategy Center
 
 ```text
   █████  ██████  ███████ ██   ██      █████  ██ 
@@ -25,7 +25,7 @@ Apex.AI connects real-time telemetry inputs with **IBM Granite 3.0** reasoning m
 ## 🌟 Elite Premium Features
 
 ### 🧠 1. Live IBM Granite 3.0 Neural Core
-*   **Active Serverless Model Integration**: Routes user strategist queries to the official **`ibm-granite/granite-3.0-2b-instruct`** endpoint on Hugging Face—delivering rapid, serverless responses directly from IBM's state-of-the-art weights!
+*   **Active Serverless Model Integration**: Routes user strategist queries to the official **`ibm-granite/granite-3.0-2b-instruct`** endpoint on Hugging Face - delivering rapid, serverless responses directly from IBM's state-of-the-art weights!
 *   **Telemetry Injection Layer**: The prompt context is automatically injected with real-time sliders (Tire Wear, Track Temp, Fuel Load) and current neutralization flags to guide Granite's reasoning.
 *   **Double-Fault Healing (Suppressed & Silent)**: In case of authentication issues, the client silently queries the simulation model. Supressed all disruptive popups to deliver a smooth, luxurious corporate presentation.
 
